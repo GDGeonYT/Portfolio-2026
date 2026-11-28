@@ -1,3 +1,27 @@
+const modalOpenSounds = [
+    new Audio("assets/sounds/open_flip1.ogg"),
+    new Audio("assets/sounds/open_flip2.ogg"),
+    new Audio("assets/sounds/open_flip3.ogg")
+];
+const modalCloseSounds = [
+    new Audio("assets/sounds/close_put1.ogg"),
+    new Audio("assets/sounds/close_put2.ogg")
+];
+
+const playRandomSound = (sounds, errorMessage) => {
+    const sound = sounds[Math.floor(Math.random() * sounds.length)];
+    sound.currentTime = 0;
+    const playback = sound.play();
+    if (playback && typeof playback.catch === "function") {
+        playback.catch(error => console.error(errorMessage, error));
+    }
+};
+
+modalOpenSounds.concat(modalCloseSounds).forEach(sound => {
+    sound.preload = "auto";
+    sound.volume = 0.6;
+});
+
 const setupImageModal = (trigger, dialog, closeButton) => {
     let closeFallback;
 
@@ -9,9 +33,12 @@ const setupImageModal = (trigger, dialog, closeButton) => {
         dialog.classList.remove("is-closing");
     };
 
-    const close = () => {
+    const close = (playCloseSound = false) => {
         if (!dialog.open || dialog.classList.contains("is-closing")) {
             return;
+        }
+        if (playCloseSound) {
+            playRandomSound(modalCloseSounds, "Unable to play the modal close sound.");
         }
         dialog.classList.remove("is-open");
         dialog.classList.add("is-closing");
@@ -19,12 +46,13 @@ const setupImageModal = (trigger, dialog, closeButton) => {
     };
 
     trigger.addEventListener("click", () => {
+        playRandomSound(modalOpenSounds, "Unable to play the modal open sound.");
         dialog.showModal();
         window.requestAnimationFrame(() => dialog.classList.add("is-open"));
         closeButton.focus();
     });
 
-    closeButton.addEventListener("click", close);
+    closeButton.addEventListener("click", () => close(true));
     dialog.addEventListener("click", event => {
         if (event.target === dialog) {
             close();
@@ -481,7 +509,8 @@ document.addEventListener("click", event => {
     if (!interactiveElement || interactiveElement.matches(".portrait-frame")
         || interactiveElement.matches(":disabled")
         || interactiveElement.getAttribute("aria-disabled") === "true"
-        || (interactiveElement.matches("dialog[open]") && event.target !== interactiveElement)) {
+        || interactiveElement.matches("#open-certificate, #open-research-poster, .image-modal-close")
+        || interactiveElement.matches("dialog[open]")) {
         return;
     }
 

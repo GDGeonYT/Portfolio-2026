@@ -453,7 +453,6 @@ a:focus {
     justify-content: center;
     flex-shrink: 0;
     margin-left: 1.5rem;
-    position: relative;
     height: 38px;
     gap: 0.8rem;
     padding: 0 0.75rem;
@@ -479,29 +478,6 @@ a:focus {
     border-color: #3B82F6;
     color: #3B82F6;
     text-decoration: none;
-}
-
-.nav-contact::after {
-    position: absolute;
-    top: calc(100% + 0.45rem);
-    right: 0;
-    padding: 0.3rem 0.45rem;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: #000000;
-    color: #FFFFFF;
-    content: attr(data-tooltip);
-    font-size: 0.75rem;
-    font-weight: 600;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-3px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.nav-contact:hover::after,
-.nav-contact:focus-visible::after {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 /* Profile */
@@ -1449,25 +1425,15 @@ a:focus {
     color: var(--text-pure) !important;
     font-weight: 600;
     text-decoration: none;
-    transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
-}
-
-.footer-back-to-top-arrow {
-    display: inline-block;
-    transition: transform 120ms steps(2, end);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .footer-back-to-top:hover,
 .footer-back-to-top:focus-visible {
-    background-color: var(--blue-primary);
-    box-shadow: 1px 1px 0 #000000;
-    color: var(--text-pure) !important;
+    background-color: rgba(59, 130, 246, 0.15);
+    border-color: #3B82F6;
+    color: #3B82F6 !important;
     text-decoration: none;
-}
-
-.footer-back-to-top:hover .footer-back-to-top-arrow,
-.footer-back-to-top:focus-visible .footer-back-to-top-arrow {
-    transform: translateY(-2px);
 }
 
 
@@ -1713,6 +1679,129 @@ a:focus {
     }
 }
 
+@media (max-width: 639px) {
+    .portfolio-section {
+        padding-block: 3rem;
+    }
+
+    .hero-section {
+        padding-bottom: 3rem;
+    }
+
+    .hero-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .hero-media-col {
+        position: static;
+        order: -1;
+        width: 148px;
+        justify-content: center;
+    }
+
+    .hero-media-col .portrait-container.scroll-reveal {
+        width: 148px;
+        padding: 0.4rem;
+    }
+
+    .hero-text-col {
+        text-align: center;
+    }
+
+    .hero-title {
+        min-height: 0;
+        padding-right: 0;
+    }
+
+    .hero-bio {
+        margin-inline: auto;
+    }
+
+    .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        justify-items: center;
+    }
+
+    .stat-item {
+        align-items: center;
+        text-align: center;
+    }
+
+    .experience-company,
+    .research-title {
+        font-size: clamp(1.25rem, 5vw, 1.75rem);
+        line-height: 1.15;
+    }
+
+    .experience-actions,
+    .research-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .experience-actions > .btn,
+    .research-actions > .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .research-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .research-visual {
+        display: block;
+        order: -1;
+        min-height: 140px;
+        height: 140px;
+    }
+
+    .research-artwork {
+        top: 50%;
+        bottom: auto;
+        height: 210px;
+        margin-top: -105px;
+    }
+
+    .research-visual .sprite-ground-shadow {
+        left: 50%;
+        width: 40%;
+    }
+
+    .footer-ground {
+        padding-top: 0.5rem;
+    }
+
+    .background-container > #seminars {
+        padding-bottom: 1.5rem;
+    }
+
+    .footer-container {
+        justify-items: center;
+        text-align: center;
+    }
+
+    .footer-socials,
+    .footer-container > p:first-child,
+    .footer-container > p:last-child {
+        justify-self: center;
+    }
+
+    .footer-socials {
+        width: 100%;
+    }
+
+    .footer-socials ul {
+        justify-content: center;
+    }
+}
+
 @media (min-width: 1400px) {
     .sprite-display--profile {
         position: absolute;
@@ -1798,9 +1887,7 @@ a:focus {
 
     .nav-links a,
     .nav-links a::after,
-    .footer-back-to-top-arrow,
-    .nav-contact,
-    .nav-contact::after {
+    .nav-contact {
         transition: none;
     }
 }
