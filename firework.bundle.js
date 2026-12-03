@@ -10316,6 +10316,7 @@
   ];
   [launchSound, blastSound, twinkleSound].forEach((sound) => {
     sound.preload = "auto";
+    sound.load();
   });
   var loadImage2 = (source) => new Promise((resolve, reject) => {
     const image = new Image();
@@ -10344,8 +10345,9 @@
     height: 16
   }))));
   var playSound = (template, volume = 1) => {
-    const sound = template.cloneNode();
+    const sound = template.paused ? template : template.cloneNode();
     sound.volume = volume;
+    sound.currentTime = 0;
     const playback = sound.play();
     if (playback && typeof playback.catch === "function") {
       playback.catch((error) => console.warn("Unable to play the firework sound.", error));

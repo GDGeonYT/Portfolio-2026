@@ -20,6 +20,7 @@ const playRandomSound = (sounds, errorMessage) => {
 modalOpenSounds.concat(modalCloseSounds).forEach(sound => {
     sound.preload = "auto";
     sound.volume = 0.6;
+    sound.load();
 });
 
 const setupImageModal = (trigger, dialog, closeButton) => {
@@ -82,6 +83,7 @@ if (portraitFrame && portraitImages?.length === 2) {
     enchantSounds.forEach(sound => {
         sound.preload = "auto";
         sound.volume = 0.6;
+        sound.load();
     });
 
     let enchantTimeout;
@@ -494,6 +496,7 @@ if (prefersReducedMotion || !("IntersectionObserver" in window)) {
 const uiClickSound = new Audio("assets/sounds/minecraft-ui-click.mp3");
 uiClickSound.preload = "auto";
 uiClickSound.volume = 0.6;
+uiClickSound.load();
 
 document.addEventListener("click", event => {
     const interactiveElement = event.target instanceof Element
