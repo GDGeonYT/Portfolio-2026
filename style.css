@@ -1089,7 +1089,7 @@ a:focus {
 }
 
 #research,
-#seminars {
+#trainings {
     --bg-surface: #f1f3f5;
     --bg-surface-alt: #e7e9ed;
     --text-pure: #111827;
@@ -1107,7 +1107,7 @@ a:focus {
 }
 
 #research .section-tag,
-#seminars .section-tag {
+#trainings .section-tag {
     color: black;
     font-family: var(--font-subtitle);
 }
@@ -1334,6 +1334,35 @@ a:focus {
     color: #334155;
     font-size: 0.92rem;
     line-height: 1.6;
+}
+
+.seminar-certificate-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--blue-primary);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.seminar-certificate-link:hover,
+.seminar-certificate-link:focus-visible {
+    color: var(--blue-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.seminar-certificate-link:focus-visible {
+    outline: 2px solid var(--blue-accent);
+    outline-offset: 3px;
 }
 
 /* Footer */
@@ -1820,7 +1849,7 @@ a:focus {
         padding-top: 0.5rem;
     }
 
-    .background-container > #seminars {
+    .background-container > #trainings {
         padding-bottom: 1.5rem;
     }
 

@@ -136,6 +136,20 @@ setupImageModal(
     researchPosterDialog.querySelector(".image-modal-close")
 );
 
+const tech4isatuCertificateDialog = document.getElementById("tech4isatu-certificate-dialog");
+setupImageModal(
+    document.getElementById("open-tech4isatu-certificate"),
+    tech4isatuCertificateDialog,
+    tech4isatuCertificateDialog.querySelector(".image-modal-close")
+);
+
+const cciExpoCertificateDialog = document.getElementById("cci-expo-certificate-dialog");
+setupImageModal(
+    document.getElementById("open-cci-expo-certificate"),
+    cciExpoCertificateDialog,
+    cciExpoCertificateDialog.querySelector(".image-modal-close")
+);
+
 const heroTitle = document.querySelector(".hero-title");
 if (heroTitle) {
     const accessibleTitle = heroTitle.textContent.replace(/\s+/g, " ").trim();
@@ -512,7 +526,10 @@ document.addEventListener("click", event => {
     if (!interactiveElement || interactiveElement.matches(".portrait-frame")
         || interactiveElement.matches(":disabled")
         || interactiveElement.getAttribute("aria-disabled") === "true"
-        || interactiveElement.matches("#open-certificate, #open-research-poster, .image-modal-close")
+        || interactiveElement.matches(
+            "#open-certificate, #open-research-poster, #open-tech4isatu-certificate, " +
+            "#open-cci-expo-certificate, .image-modal-close"
+        )
         || interactiveElement.matches("dialog[open]")) {
         return;
     }
